@@ -9,16 +9,16 @@ const port = process.env.PORT || 3001;
 
 dbConnect()
     .then ((resp) => {
-        console.log("Todo correcto")
+        console.log("Base de datos conectada")
     })
     .catch((error) => {
         console.log("No se conecta")
     })
 
-app.use ("/", routeServicios)
-app.use("/", routeProductos)
 app.use(express.urlencoded())
 app.use(express.json())
+app.use ("/", routeServicios)
+app.use("/", routeProductos)
 app.use(helmet());
 
 app.listen(port, () =>  {
