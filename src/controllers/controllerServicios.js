@@ -22,12 +22,19 @@ export const obtenerServiciosPorId = async (req, resp) => {
     try {
         const servicio = await Servicio.findById(req.params.id);
 
+        if (!servicio) {
+            return resp.status(404).json({
+                ok: false,
+                msg: "Servicio no encontrado"
+            });
+        }
+
         resp.status(200).json({
             ok: true,
             msg: "Servicio obtenido",
             servicio: servicio
         });
-        
+
     } catch (error) {
         console.error("Error al obtener servicios:", error);
         resp.status(404).json({
@@ -35,7 +42,7 @@ export const obtenerServiciosPorId = async (req, resp) => {
             msg: "Servicio no encontrado"
         });
     }
-};
+};;
 
 
 export const crearServicio = async (req, resp) => {
@@ -68,11 +75,22 @@ export const crearServicio = async (req, resp) => {
 
 export const actualizarServicio = async (req, resp) => {
     try {
+
+        const servicioActualizado = await Servicio.findByIdAndUpdate(req.params.id, req.body, { new: true });
+        if (!servicioActualizado) {
+            return resp.status(404).json({
+                ok: false,
+                msg: "Servicio no encontrado"
+            })
+        }
+
         resp.status(200).json({
             ok: true,
-            msg: "Recibiendo"
+            msg: "Servicio actualizado",
+            servicio: servicioActualizado
         })
     } catch (error) {
+        console.error("Error al actualizar servicio:", error);
         resp.status(500).json({
             ok: false,
             msg: "Error de servidor"
@@ -82,18 +100,27 @@ export const actualizarServicio = async (req, resp) => {
 
 export const borrarServicio = async (req, resp) => {
     try {
+        const servicioBorrado = await Servicio.findByIdAndDelete(req.params.id);
+
+        if (!servicioBorrado) {
+            return resp.status(404).json({
+                ok: false,
+                msg: "Servicio no encontrado"
+            })
+        }
+
         resp.status(200).json({
             ok: true,
-            msg: "Recibiendo"
+            msg: "Servicio borrado"
         })
     } catch (error) {
+        console.error("Error al borrar servicio:", error);
         resp.status(500).json({
             ok: false,
             msg: "Error de servidor"
         })
     }
 }
-
 
 
 

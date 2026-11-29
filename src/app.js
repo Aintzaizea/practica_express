@@ -17,9 +17,10 @@ dbConnect()
 
 app.use(express.urlencoded())
 app.use(express.json())
+app.use(helmet());
 app.use ("/", routeServicios)
 app.use("/", routeProductos)
-app.use(helmet());
+
 
 app.listen(port, () =>  {
     console.log(`Recibiendo llamada de ${port}`)
